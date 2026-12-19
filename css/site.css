@@ -1,0 +1,457 @@
+/* Seiten-CSS der Inn'Volleys-Website. Das Grundsystem (Raster, Typo, Buttons) liegt in assets/.
+   Navy ist der Grund, Gold der Akzent. Alles, was sich bewegt, haengt an der Klasse .spiel auf <html>
+   (gesetzt im <head>, nur ohne "Bewegung reduzieren"); ohne sie steht die Seite still und vollstaendig da. */
+
+:root { --navy-tief: #0a1c36; --navy: #0f2748; --navy-hell: #16335b; --gold: #f3be46; --creme: #f6f3ea; }
+html { background: var(--navy); }
+
+/* ---------- Navigation ---------- */
+.nav__logo { gap: var(--s-3); }
+.nav__wappen { width: 40px; height: 40px; object-fit: contain; flex: none; }
+.footer .nav__wappen { width: 48px; height: 48px; }
+.nav__link[aria-current="location"] { box-shadow: inset 0 -2px 0 var(--gold); }
+@media (max-width: 639px) {
+  .nav:not(.is-open) .nav__actions { display: none; }
+  .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; }
+}
+
+/* ---------- Schichten: jede Sektion bleibt stehen, die naechste schiebt sich darueber ---------- */
+main > section, footer.closing { background: var(--navy); }
+#verein, #kader, #partner { background: var(--navy-tief); }
+#gemeinschaft { background: var(--gold); }
+footer.closing.footer--dark { background: #071528; border-top: 0; }
+.schicht { border-radius: 28px 28px 0 0; }
+/* nur ab 1024px: am Phone sind die Sektionen hoeher als der Bildschirm, dort wird normal gescrollt */
+@media (min-width: 1024px) { .spiel main > section.haelt { position: sticky; top: var(--halt, 0px); } }
+.spiel .schicht { box-shadow: 0 -24px 60px rgba(4, 12, 26, .45); }
+.schatten { position: absolute; inset: 0; z-index: 2; background: #040c1a; opacity: 0; pointer-events: none; border-radius: inherit; will-change: opacity; }
+.spiel main > section > .wrap { will-change: transform; transform-origin: 50% 0; }
+@media (max-width: 639px) { .schicht { border-radius: 20px 20px 0 0; } }
+
+/* ---------- Hero: das Team vor der goldenen Scheibe ---------- */
+@media (max-width: 1279px) { .hero__text > h1 { hyphens: manual; } }
+@media (min-width: 640px) and (max-width: 1279px) {
+  .hero .btn-row { flex-direction: column; align-items: flex-start; }
+  .hero .btn-row > .btn--secondary { padding-left: 0; }
+}
+.hero { overflow: clip; }
+.hero__media.buehne { background: none; overflow: visible; border-radius: 0; display: grid; place-items: end center; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.buehne > * { grid-area: 1 / 1; }
+.buehne__scheibe { width: min(96%, 70svh, 600px); aspect-ratio: 1; border-radius: 50%; background: var(--gold); align-self: center; }
+.buehne__ring { width: min(100%, 78svh, 660px); aspect-ratio: 1; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); align-self: center; }
+.hero__media.buehne > img.buehne__team { position: relative; inset: auto; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; align-self: end;
+  filter: drop-shadow(0 18px 30px rgba(4, 12, 26, .45)); }
+.buehne > .figur--aufschlag { align-self: start; justify-self: end; height: 43%; width: auto; aspect-ratio: 200 / 290; z-index: 1; }
+.hero__media.buehne > img.buehne__team { max-height: 62%; }
+@media (max-width: 1023px) {
+  .hero__media.buehne { place-items: end center; overflow: hidden; }
+  .buehne__scheibe { width: 100%; height: 100%; aspect-ratio: auto; align-self: stretch; border-radius: 999px 999px 0 0; }
+  .buehne__ring { display: none; }
+  .hero__media.buehne { min-height: 0; }
+}
+
+/* ---------- Text in den zweispaltigen Sektionen ---------- */
+.verein__text, .geschichte__text { display: grid; gap: var(--s-4); align-content: start; }
+.verein__text > h2, .geschichte__text > h2 { margin-bottom: var(--s-5); }
+.verein__text > p, .geschichte__text > p { max-width: 62ch; }
+
+/* Anzeigetafel: drei Zahlen, die beim Treffer hochzaehlen und kippen */
+.anzeige { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); margin: var(--s-5) 0 0; padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.anzeige > div { display: grid; gap: var(--s-2); }
+.anzeige dt { font: 500 var(--t-label)/1.2 var(--font-text); color: var(--muted); order: 2; }
+.anzeige dd { margin: 0; font: 500 clamp(34px, 3.4vw, 52px)/1 var(--font-display); letter-spacing: -0.03em; color: var(--gold); font-variant-numeric: tabular-nums; }
+
+/* Mosaik */
+.mosaik { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; border-radius: var(--r-lg); overflow: clip;
+  background: var(--navy-tief); align-self: start; }
+.mosaik > * { aspect-ratio: 3 / 4; }
+.mosaik > img { width: 100%; height: auto; display: block; }
+@media (min-width: 1024px) { .mosaik { width: min(100%, calc((var(--ly-fit) - 6px) * 0.9375)); justify-self: end; } }
+.mosaik__feld { display: grid; place-items: center; background: var(--navy-hell); color: var(--gold);
+  font: var(--display-weight) clamp(22px, 2.4vw, 34px)/1 var(--font-display); letter-spacing: -0.03em; }
+.mosaik__feld--gold { background: var(--gold); }
+.mosaik__feld--gold > img { width: 68%; height: auto; }
+
+/* ---------- Gemeinschaft (goldenes Band) ---------- */
+#gemeinschaft .ziel { margin-top: var(--s-7); max-width: 56ch; font-size: var(--t-lead); line-height: 1.5; }
+#gemeinschaft strong { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+
+/* ---------- Teams und das Netz ---------- */
+#teams .section-head--split { margin-bottom: var(--s-5); }
+.teams.grid { column-gap: 12px; align-content: start; }
+/* das Spielfeld von der Seite: Boden, Netz (Pfosten, Band, Maschen) und die Figur beim Angriff */
+.spielfeld { position: relative; }
+#teams .group > .spielfeld.fill { min-height: calc(308px * var(--kf) + 14px); flex: 1 0 auto; }
+/* ab 1024 px setzt js/figuren.js --kf und --start aus dem freien Platz; die Mindesthoehe darf dann nicht an --kf haengen */
+@media (min-width: 1024px) { #teams .group { min-width: 0; max-width: 100%; } #teams .group > .section-head--split { width: 100%; } #teams .group > .spielfeld.fill { min-height: 440px; width: min(100vw - 2 * var(--s-6), 2800px); max-width: none; margin-left: calc((100% - min(100vw - 2 * var(--s-6), 2800px)) / 2); } }
+.spielfeld__boden { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: color-mix(in srgb, var(--creme) 40%, transparent); }
+.spielfeld { --kf: 1.5; }
+.spielfeld > .figur { position: absolute; bottom: 2px; left: var(--start); --k: var(--kf); }
+/* Netz: 3/4-Ansicht aus einem SVG-Symbol (#netz-grafik, ganz oben im body). Das Band liegt bei 70/300 der Grafik,
+   die Bandoberkante also wie bisher 236px * --kf ueber dem Boden; der vordere Pfosten bei 12/130 der Breite. */
+.netz { position: absolute; bottom: 2px; --nh: calc(236px * var(--kf) * 300 / 230); height: var(--nh); width: calc(var(--nh) * 130 / 300);
+  left: calc(var(--start, 26%) + 290px * var(--kf) - 36px - var(--nh) * 12 / 300); transform-origin: 12% 100%; pointer-events: none; }
+.netz > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.netz-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.netz.ist-getroffen { animation: netz-welle 900ms cubic-bezier(.2, .8, .2, 1); }
+@keyframes netz-welle { 0% { transform: none; } 16% { transform: skewY(-2.2deg) rotate(1.2deg); } 38% { transform: skewY(1.2deg) rotate(-.7deg); } 60% { transform: skewY(-.5deg); } 100% { transform: none; } }
+.teams .tile__media { --tile-ratio: 5 / 4; }
+.teams .tile__price { color: var(--muted); }
+/* am Desktop bestimmt die Bildschirmhoehe die Groesse: die Fotos bleiben 5:4 und stehen aussen auf den Seitenlinien */
+@media (min-width: 1280px) {
+  .teams > .tile { width: min(100%, calc((var(--ly-fit) - 50px) * 1.25)); }
+  .teams > .tile:nth-child(2) { justify-self: end; }
+}
+
+/* ---------- Kader ---------- */
+#kader { height: auto; min-height: 100svh; }
+.kader { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s-6) var(--s-5); }
+.player { display: grid; gap: var(--s-1); align-content: start; min-width: 0; }
+.player__link { display: grid; gap: var(--s-1); color: inherit; text-decoration: none; }
+.player__media { position: relative; aspect-ratio: 3 / 4; border-radius: var(--r-md); overflow: clip; background: var(--navy-hell); margin-bottom: var(--s-2);
+  border: 1px solid color-mix(in srgb, var(--gold) 22%, transparent); }
+.player__media picture { display: block; width: 100%; height: 100%; }
+.player__media img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; display: block; }
+.player__media:not(.player__media--leer):not(.player__media--frei) { background: #eeb23a; }
+.player__media--leer, .player__media--frei { display: grid; place-items: center; }
+.player__initialen { font: var(--display-weight) 44px/1 var(--font-display); letter-spacing: -0.03em; color: var(--gold); }
+/* Teamwahl, Liga und Spiele */
+.teamwahl { display: inline-flex; gap: 4px; padding: 4px; margin-top: var(--s-5); border-radius: 999px; background: var(--navy); border: 1px solid color-mix(in srgb, var(--creme) 16%, transparent); }
+.teamwahl__knopf { appearance: none; border: 0; background: none; color: var(--creme); font: 500 var(--t-body)/1 var(--font-text); height: 44px; padding: 0 var(--s-5); border-radius: 999px; cursor: pointer; transition: background-color 200ms, color 200ms; }
+.teamwahl__knopf[aria-pressed="true"] { background: var(--gold); color: var(--navy-tief); }
+.teamwahl__knopf:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.teaminfo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6) var(--s-5); padding: var(--s-5) 0 var(--s-7); min-height: 200px; }
+.teaminfo__name { font: var(--display-weight) var(--t-h3)/1.15 var(--font-display); letter-spacing: var(--display-tracking); margin-bottom: var(--s-2); }
+.teaminfo__platz { margin-top: var(--s-3); } .teaminfo__platz > span { font: 500 28px/1 var(--font-display); color: var(--gold); }
+.teaminfo__links { margin-top: var(--s-4); }
+.teaminfo__block > .t-label { color: var(--muted); margin-bottom: var(--s-3); }
+.spielliste { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+.spielliste > li { display: grid; gap: 2px; padding-bottom: var(--s-3); border-bottom: 1px solid var(--line); }
+.spielliste__wann { font: 500 var(--t-small)/1.3 var(--font-text); color: var(--gold); font-variant-numeric: tabular-nums; }
+.spielliste__wo, .spielliste__satz { font-size: var(--t-small); color: var(--muted); }
+.spielliste__satz.ist-sieg { color: var(--gold); }
+.teaminfo__stand { grid-column: 1 / -1; display: grid; gap: var(--s-2); justify-items: start; font-size: var(--t-small); color: var(--muted); }
+.kader__kopf { font: 500 var(--t-card)/1.3 var(--font-text); margin-bottom: var(--s-5); }
+@media (max-width: 1023px) { .teaminfo { grid-template-columns: minmax(0, 1fr); } }
+.player__nummer { position: absolute; top: 10px; right: 12px; font: 500 var(--t-label)/1 var(--font-text); color: var(--navy-tief);
+  background: var(--gold); padding: 4px 6px; border-radius: var(--r-sm); font-variant-numeric: tabular-nums; }
+.player__media--frei { background: none; border: 1px dashed color-mix(in srgb, var(--creme) 50%, transparent); }
+.player__media--frei .player__initialen { color: var(--creme); }
+.player__name { font: 500 var(--t-body)/1.3 var(--font-text); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.player__position { font-size: var(--t-label); line-height: 1.4; color: var(--muted); min-height: 2.8em; }
+.kader__fehler { color: var(--muted); }
+/* Sprung: beim Zeigen mit der Maus und als Welle, wenn der Ball die Ueberschrift trifft */
+@keyframes sprung { 0% { transform: none; } 18% { transform: translateY(3px) scale(1.03, .96); } 46% { transform: translateY(-14px) scale(.98, 1.03); } 72% { transform: translateY(0) scale(1.02, .98); } 100% { transform: none; } }
+.spiel .player.springt .player__media { animation: sprung 620ms cubic-bezier(.3, .7, .2, 1) both; animation-delay: var(--verzug, 0ms); }
+@media (hover: hover) and (pointer: fine) {
+  .spiel .player:hover .player__media { animation: sprung 620ms cubic-bezier(.3, .7, .2, 1); }
+  .player__link:hover .player__name { text-decoration: underline; text-underline-offset: 3px; }
+}
+@media (max-width: 1279px) {
+  .kader { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--s-5); }
+  .player, .player__link { grid-template-columns: 48px minmax(0, 1fr); column-gap: var(--s-3); row-gap: 0; align-items: center; }
+  .player { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .player--frei { display: block; }
+  .player__media { grid-row: 1 / span 2; width: 48px; aspect-ratio: 1; margin: 0; border-radius: var(--r-sm); }
+  .player__media img { object-fit: cover; object-position: 50% 0; }
+  .player__initialen { font-size: 18px; letter-spacing: 0; }
+  .player__nummer { display: none; }
+  .player__name { align-self: end; }
+  .player__position { align-self: start; min-height: 0; }
+}
+@media (max-width: 639px) {
+  .kader { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s-3); }
+  .player, .player__link { grid-template-columns: 40px minmax(0, 1fr); column-gap: var(--s-2); }
+  .player__media { width: 40px; }
+  .player { padding: 8px 0; align-content: center; min-height: 68px; }
+  .player__position { line-height: 1.3; }
+}
+
+/* ---------- Geschichte: Foto und Spielfeldlinien ---------- */
+.geschichte__bild { display: grid; gap: var(--s-4); align-content: start; }
+.develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 5 / 4; width: min(100%, calc((var(--ly-fit) - 200px) * 1.25)); justify-self: end; }
+.develop > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* das Spielfeld von oben: zwei Seitenlinien, Mittellinie und zwei Angriffslinien, die sich beim Treffer ziehen */
+.feld { position: absolute; inset: -32px 0 -24px; z-index: -1; pointer-events: none; }
+.feld > span { position: absolute; background: var(--gold); opacity: .2; }
+.feld > span:nth-child(-n+2) { left: 0; right: 0; height: 2px; transform-origin: 0 50%; }
+.feld > span:nth-child(1) { top: 0; } .feld > span:nth-child(2) { bottom: 0; }
+.feld > span:nth-child(n+3) { top: 0; bottom: 0; width: 2px; transform-origin: 50% 0; }
+.feld > span:nth-child(3) { left: 50%; } .feld > span:nth-child(4) { left: 33.3%; } .feld > span:nth-child(5) { left: 66.6%; }
+.spiel .feld > span { transition: transform 1100ms cubic-bezier(.3, .7, .2, 1); }
+.spiel .feld:not(.ist-getroffen) > span:nth-child(-n+2) { transform: scaleX(0); }
+.spiel .feld:not(.ist-getroffen) > span:nth-child(n+3) { transform: scaleY(0); }
+.spiel .feld > span:nth-child(2) { transition-delay: 150ms; } .spiel .feld > span:nth-child(3) { transition-delay: 300ms; }
+.spiel .feld > span:nth-child(4) { transition-delay: 450ms; } .spiel .feld > span:nth-child(5) { transition-delay: 600ms; }
+@media (max-width: 1023px) { .feld { display: none; } }
+
+/* ---------- Partner: eine Wand mit sechs Feldern ---------- */
+.partner-wand { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; overflow: clip; border: 0;
+  border-radius: var(--r-lg); background: color-mix(in srgb, var(--creme) 16%, var(--navy-tief)); padding: 0; min-height: 0; aspect-ratio: auto; }
+.partner-wand::before, .partner-wand::after { content: none; }
+.partner { display: grid; place-items: center; align-content: center; gap: var(--s-2); height: 212px; padding: var(--s-6);
+  background: #071528; color: var(--creme); text-decoration: none; transition: background-color 200ms var(--ease, ease); }
+.partner > img[src*="mydreams"] { width: min(100%, 330px); max-width: none; max-height: 130px; }
+.partner > img { max-width: min(100%, 220px); max-height: 108px; width: auto; height: auto; object-fit: contain; transition: transform 300ms var(--ease, ease); }
+.partner__wort { font: var(--display-weight) 30px/1.1 var(--font-display); letter-spacing: -0.03em; color: var(--gold); transition: transform 300ms var(--ease, ease); }
+.partner__zeile { font-size: var(--t-small); display: inline-flex; align-items: center; gap: var(--s-2); color: var(--muted); }
+@media (hover: hover) and (pointer: fine) {
+  .partner:hover { background: var(--navy); }
+  .partner:hover > img, .partner:hover > .partner__wort { transform: scale(1.05); }
+}
+.partner:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; }
+@keyframes aufpoppen { 0% { transform: scale(1); } 40% { transform: scale(1.14); } 100% { transform: scale(1); } }
+.spiel .partner-wand.ist-getroffen .partner > :first-child { animation: aufpoppen 520ms cubic-bezier(.3, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 70ms); }
+@media (max-width: 1023px) { .partner-wand { grid-template-columns: repeat(2, minmax(0, 1fr)); } .partner { height: 148px; padding: var(--s-5); } .partner > img { max-height: 76px; max-width: min(100%, 160px); } }
+@media (max-width: 639px) { .partner > img[src*="mydreams"] { width: 100%; } .partner { height: 176px; padding: var(--s-4); } .partner > img { max-height: 60px; max-width: min(100%, 116px); } .partner__wort { font-size: 22px; } }
+
+/* ---------- Schluss: der Block am Netz ---------- */
+footer.closing .closing__cta { position: relative; }
+.btn--xl > .ball-spot { margin-right: var(--s-3); width: 0; }
+.blockreihe { position: absolute; right: 0; bottom: 0; height: min(300px, 32svh); display: flex; align-items: flex-end; gap: var(--s-3); padding-top: 40px; pointer-events: none;
+  padding-inline: var(--s-5); }
+/* Die Porträts enden am Oberschenkel: unten weich ausblenden statt hart abschneiden */
+.blockreihe > img { height: 100%; width: auto; transition: transform 500ms cubic-bezier(.3, .7, .2, 1);
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 96%); mask-image: linear-gradient(to bottom, #000 62%, transparent 96%); }
+.spiel .blockreihe.ist-getroffen > img { animation: block-sprung 900ms cubic-bezier(.3, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 60ms); }
+@keyframes block-sprung { 0% { transform: none; } 18% { transform: translateY(3%) scale(1.02, .97); } 50% { transform: translateY(-12%) scale(.99, 1.02); } 100% { transform: none; } }
+@media (max-width: 1023px) { .blockreihe { display: none; } }
+/* Desktop: die drei Freigestellten stehen neben Ueberschrift und Button (zwei Spalten), unten buendig mit dem Button */
+@media (min-width: 1024px) {
+  footer.closing .closing__cta { display: grid; grid-template-columns: minmax(40%, 1fr) auto; column-gap: var(--s-6); align-content: center; align-items: end; justify-items: start; }
+  footer.closing .closing__cta > .section-head { grid-column: 1; grid-row: 1; }
+  footer.closing .closing__cta > .btn { grid-column: 1; grid-row: 2; }
+  .blockreihe { position: static; grid-column: 2; grid-row: 1 / span 2; align-self: end; justify-self: end; padding: 0;
+    --rh: clamp(240px, 36svh, 440px); height: var(--rh); width: calc(var(--rh) * 1.565 + 2 * var(--s-3)); }   /* 1.565 = Breite der drei Bilder bei Hoehe 1 */
+  .blockreihe > img { flex: none; }
+  footer.closing .closing__cta.close--type > .btn--xl:not(.btn--wide) { width: min(100%, 480px); }
+}
+.footer__legal { flex-wrap: wrap; }
+@media (min-width: 640px) and (max-width: 1023px) {
+  .closing__links > .grid > .footer__col { grid-column: auto / span 4; }
+  .closing__links > .grid > .span-4:first-child { grid-column: 1 / -1; }
+}
+
+/* ---------- Ball, Ziele, Treffer ---------- */
+.ball-spot { display: inline-block; width: 0; height: 0; vertical-align: middle; }
+.ball { position: fixed; left: 0; top: 0; z-index: 9; width: var(--ball, 34px); height: var(--ball, 34px); margin: calc(var(--ball, 34px) / -2) 0 0 calc(var(--ball, 34px) / -2);
+  pointer-events: none; will-change: transform; opacity: 0; transition: opacity 300ms; }
+.ball.ist-da { opacity: 1; }
+.ball__kern, .ball__spur, .ball__dreh, .ball__licht { position: absolute; inset: 0; will-change: transform; }
+.ball__kern { filter: drop-shadow(0 8px 12px rgba(4, 12, 26, .5)); }
+.ball__dreh svg, /* Licht und Schatten drehen sich nicht mit */
+.ball__licht { border-radius: 50%; background: radial-gradient(circle at 32% 27%, rgba(255, 255, 255, .7) 0, rgba(255, 255, 255, 0) 28%), radial-gradient(circle at 58% 62%, rgba(4, 12, 26, 0) 42%, rgba(4, 12, 26, .42) 100%); }
+.ball__spur { border-radius: 50%; background: #f6cf1b; opacity: 0; }
+.ball.ruht .ball__kern { animation: ball-wippen 1.6s ease-in-out infinite alternate; }
+@keyframes ball-wippen { from { transform: translateY(-7px); } to { transform: translateY(5px); } }
+/* der Schatten am Boden: liegt auf der geraden Linie unter dem Bogen */
+.ballschatten { position: fixed; left: 0; top: 0; z-index: 8; width: 32px; height: 8px; margin: -4px 0 0 -16px; border-radius: 50%; background: rgba(2, 8, 18, .55); filter: blur(3px); opacity: 0; pointer-events: none; will-change: transform, opacity; }
+@media (max-width: 639px) { .ball { --ball: 26px; } }
+@media (min-width: 1600px) and (min-height: 1000px) { .ball { --ball: 42px; } }
+@media (min-width: 2000px) and (min-height: 1200px) { .ball { --ball: 52px; } .btn--xl > .ball-spot { width: 60px; } }   /* waechst mit den groesseren Figuren mit */
+/* Anzeige in der Kopfleiste: zaehlt die Ballkontakte des Ballwechsels (ab 1280px) */
+.tafel { display: none; align-items: stretch; gap: 1px; border-radius: 8px; overflow: hidden; font: 500 var(--t-label)/1 var(--font-text); color: var(--creme); }
+.tafel > span { display: grid; place-items: center; padding: 0 10px; height: 32px; background: #071528; }
+.tafel > .tafel__zahl { min-width: 34px; background: var(--creme); color: var(--navy-tief); font: 500 16px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+@media (min-width: 1280px) { .spiel .tafel { display: flex; } }
+.ring { position: fixed; left: 0; top: 0; z-index: 8; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid var(--gold); pointer-events: none; }
+.ring--dunkel { border-color: var(--navy); }
+.streifen { position: fixed; left: 0; top: 0; z-index: 8; height: 3px; width: 120px; margin-top: -1.5px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--creme)); transform-origin: 100% 50%; pointer-events: none; }
+/* Worte der getroffenen Ueberschrift huepfen */
+.wort { display: inline-block; }
+@keyframes wort-hupf { 0% { transform: none; } 35% { transform: translateY(-.28em) rotate(-2deg); } 70% { transform: translateY(.04em); } 100% { transform: none; } }
+.spiel .ist-getroffen > .wort { animation: wort-hupf 560ms cubic-bezier(.3, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * -55ms + var(--n, 0) * 55ms); }
+/* Button: der Ball kommt an */
+@keyframes annahme { 0% { transform: none; } 30% { transform: scale(1.04, .94); } 65% { transform: scale(.99, 1.03); } 100% { transform: none; } }
+.spiel .btn--xl.ist-getroffen { animation: annahme 520ms cubic-bezier(.3, .7, .2, 1); }
+/* Platz fuer den Ball immer frei halten, damit der Ball nie auf der Schrift landet */
+.btn--xl > .ball-spot { width: 42px; }
+@media (max-width: 639px) { .btn--xl > .ball-spot { width: 32px; } }
+/* Anzeigetafel: Ziffern kippen */
+
+
+/* Klick-Baelle */
+.klickball { position: fixed; left: 0; top: 0; z-index: 9; width: 22px; height: 22px; margin: -11px 0 0 -11px; pointer-events: none; will-change: transform, opacity; }
+.klickball svg { width: 100%; height: 100%; display: block; clip-path: circle(49% at 50% 50%); }
+
+/* ---------- Einblenden beim Scrollen: Masken fuer Bilder, Aufsteigen fuer Text ---------- */
+.spiel [data-zeigen] { transition: clip-path 900ms cubic-bezier(.2, .7, .2, 1), opacity 700ms ease, transform 900ms cubic-bezier(.2, .7, .2, 1); }
+.spiel [data-zeigen="maske"]:not(.ist-da) { clip-path: inset(0 0 100% 0 round 20px); }
+.spiel [data-zeigen="maske"] { clip-path: inset(0 0 0 0 round 20px); }
+.spiel [data-zeigen="steigen"]:not(.ist-da) { opacity: 0; transform: translateY(28px); }
+.spiel .teams > .tile:nth-child(2) [data-zeigen] { transition-delay: 140ms; }
+
+/* ---------- Tablet und Phone ---------- */
+@media (max-width: 1023px) {
+  .mosaik { margin-top: var(--s-7); }
+  .geschichte__bild { margin-top: var(--s-7); } .develop { width: 100%; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .mosaik { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .geschichte__text { display: block; columns: 2; column-gap: var(--s-5); }
+  .geschichte__text > h2 { column-span: all; }
+  .geschichte__text > p { margin-bottom: var(--s-4); break-inside: avoid; }
+}
+@media (max-width: 639px) {
+  .mosaik { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .anzeige dd { font-size: 30px; }
+}
+/* niedrige Desktop-Fenster (z. B. 1366x768): Sektionen wachsen mit dem Inhalt */
+@media (min-width: 1280px) and (max-height: 839px) {
+  main > section:not(.hero), footer.closing { height: auto; min-height: calc(var(--h, 1) * 100svh); }
+
+}
+@media (prefers-reduced-motion: reduce) { .partner, .partner > img, .partner__wort, .blockreihe > img { transition: none; } }
+
+/* ---------- Szene "Geschichte": zwei Bildschirme; der Text bleibt stehen und wird Absatz fuer Absatz hell,
+   rechts laufen das Mannschaftsfoto, die Abwehrfigur und eine Spielszene vorbei ---------- */
+.spielfoto { margin: 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 3; }
+.spielfoto > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+@media (min-width: 1280px) and (min-height: 840px) {
+  #geschichte.szene { --h: 2; }
+  #geschichte.szene > .wrap { align-items: stretch; }
+  #geschichte.szene .geschichte__text { position: sticky; top: var(--padt); align-self: start; }
+  #geschichte.szene .geschichte__bild { display: flex; flex-direction: column; gap: var(--s-4); }
+  #geschichte.szene .spielfoto { margin-top: auto; }
+  .spiel #geschichte.szene .geschichte__text > p { will-change: opacity, transform; }
+}
+@media (max-width: 1279px), (max-height: 839px) { .spielfoto { margin-top: var(--s-5); } }
+
+/* Phone: Verein fuellt zwei Bildschirme */
+@media (max-width: 639px) { #verein { --hm: 2; } }
+
+/* ---------- Spielfiguren (js/figuren.js): jede hat ihren eigenen Platz im Layout, nichts liegt ueber Text oder Fotos ---------- */
+.figur { position: relative; flex: none; --k: 1; width: calc(var(--bw) * var(--k) * 1px); height: calc(var(--bh) * var(--k) * 1px); }
+.figur--aufschlag { --bw: 200; --bh: 290; } .figur--annahme { --bw: 200; --bh: 216; } .figur--zuspiel { --bw: 200; --bh: 256; }
+.figur--angriff { --bw: 290; --bh: 308; } .figur--block { --bw: 200; --bh: 314; } .figur--abwehr { --bw: 270; --bh: 186; }
+.figur__bild { display: block; width: 100%; height: 100%; overflow: visible; }
+.figur > .ball-spot { position: absolute; left: 50%; top: 0; }
+/* gerenderte Figur (Bildfolge im canvas): liegt ueber der Zeichnung und ersetzt sie, sobald die Bilder geladen sind */
+.figur__foto { position: absolute; display: block; pointer-events: none; opacity: 0; }
+.figur--foto > .figur__foto { opacity: 1; }
+.figur--foto > .figur__bild, .figur--wartet > .figur__bild { visibility: hidden; }
+.platz { display: flex; align-items: flex-end; margin-top: var(--s-5); border-bottom: 2px solid color-mix(in srgb, currentColor 28%, transparent); }
+.platz--rechts { justify-content: flex-end; }
+.kopf-mit-figur { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-5); max-width: none; }
+.kopf-mit-figur { align-items: flex-end; }
+.kopf-mit-figur > .figur { --k: .8; margin-bottom: calc(-1 * var(--s-2)); }
+.kopf-mit-figur p { color: var(--ink); font-size: var(--t-lead); margin-top: var(--s-4); }
+@media (min-width: 1280px) and (min-height: 840px) { #gemeinschaft .platz { position: absolute; right: 0; bottom: 0; width: 30%; margin: 0; } #gemeinschaft .figur { --k: 1.3; } }
+.figur--abwehr { --k: .9; }
+@media (min-width: 1024px) { #verein .figur { --k: .86; } }
+/* groessere Figuren, wo das Fenster Platz hat (Breite und Hoehe) */
+@media (min-width: 1280px) and (min-height: 860px) { #verein .figur { --k: 1.1; } .kopf-mit-figur > .figur, .kopf-mit-figur > .blockszene { --k: 1; } .figur--abwehr { --k: 1.15; } }
+@media (min-width: 1600px) and (min-height: 1000px) { #verein .figur { --k: 1.4; } .kopf-mit-figur > .figur, .kopf-mit-figur > .blockszene { --k: 1.25; } .figur--abwehr { --k: 1.4; } #gemeinschaft .figur { --k: 1.6; } }
+@media (min-width: 2000px) and (min-height: 1200px) { #verein .figur { --k: 1.7; } .kopf-mit-figur > .figur, .kopf-mit-figur > .blockszene { --k: 1.5; } .figur--abwehr { --k: 1.7; } #gemeinschaft .figur { --k: 1.9; } }
+@media (max-width: 1023px) { .figur, .kopf-mit-figur > .figur { --k: .7; } .spielfeld { --kf: 1; } }
+@media (max-width: 639px) { .figur { --k: .62; } .kopf-mit-figur > .figur { --k: .46; } .spielfeld { --kf: .78; } .spielfeld { --start: 4%; } .netz { left: calc(var(--start, 4%) + 290px * var(--kf) - 24px - var(--nh) * 12 / 300); } .kopf-mit-figur { align-items: flex-end; } }
+
+/* ---------- Instagram: Vorschau aus eigenen Fotos, der Feed laedt erst nach dem Klick ---------- */
+.insta__vorschau { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.insta__foto { border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 5 / 4; background: var(--navy-tief); }
+.insta__foto > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.insta__frage { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: var(--s-6); flex-wrap: wrap; padding: var(--s-4) 0 var(--s-6); min-height: 120px; }
+.insta__frage > div { display: grid; gap: var(--s-2); }
+.insta__frage h3 { font: 500 var(--t-card)/1.3 var(--font-text); letter-spacing: -0.01em; }
+.insta__frage p { color: var(--ink); }
+.insta__feed { min-height: 320px; }
+#instagram .section-head--split { margin-bottom: var(--head-gap); }
+@media (max-width: 639px) { .insta__vorschau { grid-template-columns: minmax(0, 1fr); } }
+
+/* sehr schmale Phones: die Figur im Kopf einer Sektion wird kleiner, damit nichts ueber den Rand laeuft */
+.kopf-mit-figur > div { min-width: 0; }
+@media (max-width: 419px) { .kopf-mit-figur { gap: var(--s-3); } .kopf-mit-figur > .figur { --k: .34; } }
+
+/* Block-Szene: Der Ball kommt von links, also steht die Blockerin/der Blocker rechts vom Netz und schaut nach links.
+   Figur und Netz sind gespiegelt (Nummer und Logos wieder lesbar gedreht); das Netz liegt vor dem Koerper,
+   das Band verlaeuft auf Brusthoehe, die Haende greifen darueber. Masse in Figur-Einheiten (1 Einheit = 1px * --k). */
+.kopf-mit-figur > .blockszene { position: relative; flex: none; --k: .8; margin-bottom: calc(-1 * var(--s-2)); }
+.kopf-mit-figur > .blockszene > .figur { --k: inherit; margin: 0; }
+.figur--gespiegelt > .figur__bild { transform: scaleX(-1); }
+@media (min-width: 1280px) { .kopf-mit-figur:has(> .blockszene) { align-items: center; } }   /* hohe Blockszene: Ueberschrift mittig, kein Loch darueber */
+.blockszene > .netz--block { --nh: calc(308px * var(--k)); left: calc(-88px * var(--k)); bottom: 0; transform-origin: 88% 100%; }
+.netz--block > svg { transform: scaleX(-1); }
+@media (min-width: 1280px) and (min-height: 860px) { .kopf-mit-figur > .blockszene { --k: 1; } }
+@media (min-width: 1600px) and (min-height: 1000px) { .kopf-mit-figur > .blockszene { --k: 1.25; } }
+@media (min-width: 2000px) and (min-height: 1200px) { .kopf-mit-figur > .blockszene { --k: 1.5; } }
+@media (max-width: 1023px) { .kopf-mit-figur > .blockszene { --k: .7; } }
+@media (max-width: 639px) { .kopf-mit-figur > .blockszene { --k: .46; } }
+@media (max-width: 419px) { .kopf-mit-figur > .blockszene { --k: .34; } }
+
+/* Spielfeld-Szene mit mehr Spieler:innen. --post ist der vordere Netzpfosten; wer weiter hinten steht,
+   ist kleiner und steht etwas hoeher (Tiefe). Die Gegner stehen hinter dem Netz (im Markup vor dem Netz, also dahinter gezeichnet). */
+/* --start: Angreifer; --post: vorderer Netzpfosten; --fern: hinterer Pfosten. Die Gegner stehen rechts davon, auf der anderen Netzseite */
+.spielfeld { --start: 9%; --post: calc(var(--start) + 290px * var(--kf) - 36px); --fern: calc(var(--post) + 103px * var(--kf)); }
+.spielfeld > .figur--libera { left: calc(var(--start) - 158px * var(--kf)); --k: calc(var(--kf) * .72); bottom: calc(2px + 16px * var(--kf)); }
+.spielfeld > .figur--setzer { left: calc(var(--start) - 82px * var(--kf)); --k: calc(var(--kf) * .86); bottom: calc(2px + 8px * var(--kf)); }
+.spielfeld > .figur--gb1 { left: calc(var(--fern) - 63px * var(--kf)); --k: calc(var(--kf) * .82); bottom: calc(2px + 4px * var(--kf)); }
+.spielfeld > .figur--gb2 { left: calc(var(--fern) - 12px * var(--kf)); --k: calc(var(--kf) * .76); bottom: calc(2px + 14px * var(--kf)); }
+.spielfeld > .figur--gabwehr { left: calc(var(--fern) + 54px * var(--kf)); --k: calc(var(--kf) * .64); bottom: calc(2px + 26px * var(--kf)); }
+@media (max-width: 639px) { .spielfeld { --start: 0%; --post: calc(var(--start) + 290px * var(--kf) - 24px); } .spielfeld > .figur--gb1 { left: calc(var(--fern) - 92px * var(--kf)); } .spielfeld > .nur-breit { display: none; } }
+
+/* ---------- Abstaende (Version 7): der Inhalt bestimmt die Hoehe der Sektionen, nicht der Bildschirm ----------
+   Vorher war jede Sektion mindestens ein bis zwei Bildschirme hoch; auf hohen Fenstern blieben dadurch grosse Loecher. */
+:root { --padt: 104px; --padb: 64px; --head-gap: 36px; }
+@media (max-width: 1023px) { :root { --padt: 84px; --padb: 48px; --head-gap: 28px; } }
+@media (max-width: 639px) { :root { --padt: 72px; --padb: 40px; --head-gap: 24px; } }
+main > section.section:not(.hero), #kader, footer.closing.closing { height: auto; min-height: 0; }
+main > section.section:not(.hero) > .wrap, footer.closing.closing > .wrap { height: auto; }
+#teams.g2 > .wrap { display: flex; flex-direction: column; row-gap: var(--s-7); }
+#teams.g2 > .wrap > * { align-self: stretch; }
+#teams.g2 > .wrap > :last-child { margin-block: 0; flex: none; }
+footer.closing.closing > .wrap { grid-template-rows: auto auto; row-gap: var(--s-7); }
+@media (min-width: 1024px) {
+  /* Spielfeld: so hoch, dass Ueberschrift und Szene zusammen einen Bildschirm fuellen; js/figuren.js skaliert die Figuren hinein */
+  #teams .group > .spielfeld.fill { flex: none; min-height: 0; height: clamp(440px, calc(100svh - var(--padt) - 120px), 1000px); }
+  /* Geschichte: eine Hoehe, der Text laeuft neben den Bildern mit */
+  #geschichte.szene { --h: 1; }
+  .teams > .tile { width: 100%; }
+}
+
+/* Kopf der Seite: der ganze Verein, breit vor der Scheibe */
+.hero__media.buehne > img.buehne__team { max-height: none; width: 100%; max-width: none; height: auto; }
+@media (min-width: 1024px) {
+  .hero__grid > .hero__text { grid-column: 1 / span 5; }
+  .hero__grid > .hero__media.buehne { grid-column: 6 / -1; }
+  .buehne > .figur--aufschlag { height: 40%; }
+}
+
+/* Schluss: Nr. 1, Nr. 10, Nr. 9 neben dem Button, die Mitte einen halben Schritt davor */
+.blockreihe > img { position: relative; }
+.blockreihe > img:nth-child(2) { z-index: 1; margin-inline: calc(var(--rh) * -.03); }
+@media (min-width: 1024px) { .blockreihe { gap: 0; --rh: clamp(280px, min(44svh, 33vw), 560px); width: calc(var(--rh) * 1.461); } }   /* Summe der Bildbreiten bei Hoehe 1, minus Ueberlappung */
+
+/* Teaminfo: Stand und Link direkt unter dem Teamnamen statt in einer eigenen Zeile */
+@media (min-width: 1024px) {
+  .teaminfo { grid-template-rows: auto 1fr; row-gap: var(--s-4); padding-bottom: var(--s-6); min-height: 0; }
+  .teaminfo__kopf { grid-column: 1; grid-row: 1; }
+  .teaminfo__block { grid-row: 1 / span 2; }
+  .teaminfo__stand { grid-column: 1; align-content: start; }
+  .kopf-mit-figur { align-items: center; margin-bottom: var(--s-5); }
+  .kopf-mit-figur > .figur, .kopf-mit-figur > .blockszene { align-self: flex-end; }
+}
+/* Geschichte: die Abwehr steht unter dem Text, rechts die beiden Fotos gleich breit */
+.develop { width: 100%; }
+@media (min-width: 1024px) { #geschichte .geschichte__text { display: flex; flex-direction: column; } #geschichte .geschichte__text > .platz { margin-top: auto; } }
+@media (min-width: 1280px) { #geschichte.szene .geschichte__text { position: static; align-self: stretch; } }
+
+/* sehr breite Fenster: breitere Spalte, Kopf der Seite nicht hoeher als noetig */
+@media (min-width: 1800px) { :root { --container: 1520px; } }
+@media (min-width: 2400px) { :root { --container: 1760px; } }
+@media (min-width: 1024px) { main > .hero { height: min(100svh, 1120px); } .hero__grid > .hero__text { align-self: center; } }
+
+/* Figuren: gross, wo sonst nur leerer Grund waere */
+@media (min-width: 1280px) { #geschichte .figur--abwehr { --k: 1.5; } }
+@media (min-width: 1800px) { #geschichte .figur--abwehr { --k: 2.1; } }
+@media (min-width: 2400px) { #geschichte .figur--abwehr { --k: 2.5; } }
+@media (min-width: 1024px) and (max-width: 1279px), (min-width: 1280px) and (max-height: 839px) { #gemeinschaft .platz { position: absolute; right: 0; bottom: 0; width: 30%; margin: 0; } #gemeinschaft .figur { --k: .75; } }
+@media (max-width: 639px) { .platz > .figur { --k: .85; } }
+
+/* Schluss am Phone und Tablet: die drei stehen unter dem Button */
+@media (max-width: 1023px) {
+  .blockreihe { display: flex; position: static; --rh: min(58vw, 380px); height: var(--rh); padding: 0; gap: 0; justify-content: center; }
+  .blockreihe > img { flex: none; }
+}
+/* Fusszeile bei 1024 px: die E-Mail-Adresse braucht eine breitere Spalte */
+@media (min-width: 1024px) and (max-width: 1279px) { .closing__links .footer__col.start-7 { grid-column: 6 / span 2; } .closing__links .footer__col:last-child { grid-column: span 3; } }
+@media (min-width: 1800px) { .verein__text > p:not(.t-lead), .geschichte__text > p:not(.t-lead) { font-size: 19px; line-height: 1.6; } .geschichte__text { gap: var(--s-5); } }

@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="de" data-type="service" data-radius="soft" data-buttons="block" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inn’Volleys Innsbruck: Volleyballverein für Hobbyspieler:innen</title>
+<meta name="description" content="Die Inn’Volleys sind der Innsbrucker Verein für spielerfahrene Hobbyvolleyballer:innen: Herren-Landesliga, Mixed-Liga, Beach und Hobbyturniere. Schreib uns für ein Probetraining.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_AT">
+<meta property="og:title" content="Inn’Volleys Innsbruck: Volleyballverein für Hobbyspieler:innen">
+<meta property="og:description" content="Volleyball in der Halle, im Sand und am Rasen. Ein Herren-Team in der Landesliga, ein Mixed-Team und Platz für ein Probetraining.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/club/logo-96.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/club/apple-touch-icon.png">
+<meta name="theme-color" content="#0f2748">
+<!-- VOR DEM START ENTFERNEN: hält Suchmaschinen fern, solange die Seite nur als Vorschau dient (siehe README, „Vor dem Start“) -->
+<meta name="robots" content="noindex, nofollow">
+<!-- TODO (Domain): sobald die Seite unter der endgültigen Domain läuft, aktivieren und og:image absolut setzen:
+<link rel="canonical" href="https://www.innvolleys.com/"> -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..700&family=Red+Hat+Text:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+/* Vereinsfarben: Navy ist der Grund der Seite, Gold der Akzent; die eine Kontrastfläche (Gemeinschaft) ist Gold. */
+:root {
+  --p-bg: #0f2748; --p-surface: #16335b; --p-ink: #f6f3ea; --p-muted: #a9b6c9;
+  --p-accent: #f3be46; --p-accent-ink: #0b1b33; --p-action: #f3be46; --p-action-ink: #0b1b33;
+  --p-inv-bg: #f3be46; --p-inv-surface: #f7cf6f; --p-inv-ink: #0b1b33; --p-inv-muted: #3f4c63;
+  --p-inv-accent: #0f2748; --p-inv-accent-ink: #f6f3ea; --p-inv-action: #0f2748; --p-inv-action-ink: #f6f3ea;
+  --font-display: "Red Hat Display", system-ui, sans-serif;
+  --font-text: "Red Hat Text", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+}
+</style>
+<link rel="stylesheet" href="css/site.css?v=ea1b83e">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<!-- Ballspiel und Schichtung nur, wenn Bewegung erwünscht ist; ohne Skript oder mit „Bewegung reduzieren“ steht alles sichtbar da -->
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('spiel')</script>
+<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/picture-develops/moment.js"><link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+</head>
+<body>
+<svg class="netz-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="netz-pfosten" x1="0" x2="1"><stop offset="0" stop-color="#5d6f8c"/><stop offset=".35" stop-color="#dfe5ee"/><stop offset=".6" stop-color="#9aa8bd"/><stop offset="1" stop-color="#3d4c66"/></linearGradient>
+<linearGradient id="netz-pfosten-fern" x1="0" x2="1"><stop offset="0" stop-color="#3a4862"/><stop offset=".4" stop-color="#8d9bb2"/><stop offset="1" stop-color="#2c3850"/></linearGradient>
+<linearGradient id="netz-band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#ece6d8"/><stop offset="1" stop-color="#b9b3a6"/></linearGradient>
+<linearGradient id="netz-tiefe" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity=".45"/></linearGradient>
+<radialGradient id="netz-schatten"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<mask id="netz-blende"><rect width="130" height="300" fill="url(#netz-tiefe)"/></mask>
+<symbol id="netz-grafik" viewBox="0 0 130 300">
+<ellipse cx="62" cy="285" rx="64" ry="9" fill="url(#netz-schatten)"/>
+<rect x="109.5" y="46" width="5" height="222" rx="2" fill="url(#netz-pfosten-fern)"/>
+<path d="M104 55.5 L112 52" stroke="#c9c3b6" stroke-width="1.2"/>
+<path d="M104 128 L112 127" stroke="#8e897e" stroke-width="1"/>
+<g mask="url(#netz-blende)">
+ <g class="netz__mesh">
+  <path d="M24.20 75.57V161.14 M26.46 75.13V160.26 M28.77 74.68V159.36 M31.14 74.22V158.43 M33.57 73.74V157.49 M36.06 73.26V156.51 M38.61 72.76V155.52 M41.24 72.25V154.49 M43.93 71.72V153.44 M46.70 71.18V152.36 M49.54 70.63V151.25 M52.46 70.06V150.11 M55.47 69.47V148.94 M58.56 68.87V147.73 M61.74 68.25V146.49 M65.02 67.61V145.21 M68.39 66.95V143.90 M71.86 66.27V142.54 M75.45 65.57V141.14 M79.14 64.85V139.70 M82.96 64.11V138.21 M86.89 63.34V136.68 M90.96 62.54V135.09 M95.16 61.72V133.45 M99.50 60.88V131.75 M22 83.82Q55.47 77.27 104 65.45 M22 91.64Q55.47 84.68 104 71.91 M22 99.45Q55.47 92.08 104 78.36 M22 107.27Q55.47 99.49 104 84.82 M22 115.09Q55.47 106.90 104 91.27 M22 122.91Q55.47 114.16 104 97.73 M22 130.73Q55.47 121.27 104 104.18 M22 138.55Q55.47 128.39 104 110.64 M22 146.36Q55.47 135.51 104 117.09 M22 154.18Q55.47 142.62 104 123.55" fill="none" stroke="#efe9dc" stroke-opacity=".55" stroke-width=".55"/>
+  <path d="M22 162 L104 130" stroke="#efe9dc" stroke-opacity=".8" stroke-width="1.6"/>
+  <path d="M22 70 L104 54 L104 59 L22 77 Z" fill="url(#netz-band)"/>
+  <path d="M22 77 L104 59" stroke="#7d786d" stroke-opacity=".6" stroke-width=".6"/>
+  <rect x="102.8" y="54" width="2.4" height="76" fill="#f4efe4" opacity=".75"/>
+ </g>
+</g>
+<rect x="103.40" y="8.00" width="1.6" height="5.92" fill="#d8323c"/><rect x="103.40" y="13.88" width="1.6" height="5.92" fill="#f4efe4"/><rect x="103.40" y="19.75" width="1.6" height="5.92" fill="#d8323c"/><rect x="103.40" y="25.62" width="1.6" height="5.92" fill="#f4efe4"/><rect x="103.40" y="31.50" width="1.6" height="5.92" fill="#d8323c"/><rect x="103.40" y="37.38" width="1.6" height="5.92" fill="#f4efe4"/><rect x="103.40" y="43.25" width="1.6" height="5.92" fill="#d8323c"/><rect x="103.40" y="49.12" width="1.6" height="5.92" fill="#f4efe4"/>
+<rect x="20.4" y="70" width="3.2" height="92" fill="#f7f2e7"/>
+<rect x="20.80" y="14.00" width="2.4" height="7.17" fill="#d8323c"/><rect x="20.80" y="21.12" width="2.4" height="7.17" fill="#f4efe4"/><rect x="20.80" y="28.25" width="2.4" height="7.17" fill="#d8323c"/><rect x="20.80" y="35.38" width="2.4" height="7.17" fill="#f4efe4"/><rect x="20.80" y="42.50" width="2.4" height="7.17" fill="#d8323c"/><rect x="20.80" y="49.62" width="2.4" height="7.17" fill="#f4efe4"/><rect x="20.80" y="56.75" width="2.4" height="7.17" fill="#d8323c"/><rect x="20.80" y="63.88" width="2.4" height="7.17" fill="#f4efe4"/>
+<path d="M12 72 L22 72" stroke="#e8e2d4" stroke-width="1.6"/>
+<path d="M12 160 L22 160" stroke="#cfc9bb" stroke-width="1.3"/>
+<rect x="7" y="58" width="9" height="242" rx="3" fill="url(#netz-pfosten)"/>
+<rect x="6" y="292" width="11" height="8" rx="2" fill="#2a3550"/>
+<rect x="7" y="62" width="9" height="3" fill="#000" opacity=".18"/>
+</symbol></defs></svg>
+<!-- type: service
+     deal: hero split, nav nav-centre, close close-type, footer footer-dark, rhythm dark-band (hier: ein goldenes Band auf Navy), buttons block,
+           mark: das Vereinswappen, Palette: Vereinsfarben, Navy als Grund (Wunsch des Vereins), Schrift red-hat
+     moments: word-highlight (#gemeinschaft), picture-develops (#geschichte)
+     Zusatz auf Wunsch des Vereins (js/spiel.js): ein Ballwechsel, der beim Scrollen von Abschnitt zu Abschnitt läuft (Aufschlag, Annahme,
+           Zuspiel, Angriff, Block, Abwehr, Zuspiel, Punkt), Szenen, die am Scrollen hängen, Klick-Bälle, springende Kader-Karten. Die Ziele des Balls sind die <i class="ball-spot"> im Markup. -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Zum Inhalt</a>
+    <a class="nav__logo" href="#top"><img class="nav__wappen" src="assets/img/club/logo-96.png" alt="" width="96" height="96">Inn’Volleys</a>
+    <nav class="nav__links" aria-label="Hauptmenü">
+      <div class="nav__item"><a class="nav__link" href="#verein">Verein</a></div>
+      <div class="nav__item"><a class="nav__link" href="#teams">Teams</a></div>
+      <div class="nav__item"><a class="nav__link" href="#kader">Kader</a></div>
+      <div class="nav__item"><a class="nav__link" href="#geschichte">Geschichte</a></div>
+      <div class="nav__item"><a class="nav__link" href="#partner">Partner</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="mailto:innvolleys.ibk@gmail.com?subject=Probetraining">Probetraining anfragen</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menü"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO: der ganze Verein freigestellt vor der goldenen Scheibe; hier wird der Ball aufgeschlagen -->
+  <section class="hero hero--split haelt" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Gegründet im November 2022</p>
+        <h1 id="hero-h">Volleyball&shy;verein in Innsbruck</h1>
+        <p class="hero__lead">Wir sind der Innsbrucker Verein für spielerfahrene Hobbyvolleyballer:innen, die Lust auf Volleyball in der Halle, im Sand oder sogar am Rasen haben.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="mailto:innvolleys.ibk@gmail.com?subject=Probetraining">Probetraining anfragen<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#teams">Teams ansehen</a></div>
+      </div>
+      <div class="hero__media buehne span-6 start-7">
+        <span class="buehne__ring" aria-hidden="true"></span>
+        <span class="buehne__scheibe" aria-hidden="true"></span>
+        <div class="figur figur--aufschlag" data-figur="aufschlag" data-spieler="1" aria-hidden="true"><i class="ball-spot" data-ball="aufschlag"></i></div>
+        <img class="buehne__team" src="assets/img/cutout/verein-1800.webp" srcset="assets/img/cutout/verein-1000.webp 1000w, assets/img/cutout/verein-1800.webp 1800w" sizes="(min-width: 1024px) 56vw, 100vw" alt="Die Inn’Volleys jubeln: sieben Spielerinnen knien vorne, dahinter stehen acht Spieler und eine weitere Frau" width="1800" height="948" fetchpriority="high" data-source="client" data-subject="Der ganze Verein, freigestellt">
+      </div>
+    </div></div>
+  </section>
+
+  <!-- VEREIN -->
+  <section class="section schicht haelt" id="verein" aria-labelledby="verein-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 verein__text">
+        <h2 id="verein-h" data-treffer="worte">Über die Inn’Volleys</h2>
+        <p class="t-lead">Mit momentan einem Team in der Herren-Landesliga und einem Mixed-Team machen wir im Winter die Tiroler Volleyballlandschaft unsicher. In der wärmeren Zeit fühlen wir uns auf den Beachplätzen Innsbrucks und bei diversen Hobbyturnieren am wohlsten.</p>
+        <p>IVI steht nicht nur für die Inn’Volleys Innsbruck, sondern je nach Betrachtung auch für Incredible Volleyball Idiots oder In Vino Insignis, was vermutlich beides zu einem gewissen Teil zutreffend ist.</p>
+        <dl class="anzeige">
+          <div><dt>Teams</dt><dd data-zaehler="2">2</dd></div>
+          <div><dt>Spieler:innen</dt><dd data-zaehler data-kader-anzahl>27</dd></div>
+          <div><dt>Gegründet</dt><dd data-zaehler="2022">2022</dd></div>
+        </dl>
+        <div class="platz"><div class="figur figur--annahme" data-figur="annahme" data-spieler="7" aria-hidden="true"><i class="ball-spot" data-ball="ueberschrift"></i></div></div>
+      </div>
+      <div class="mosaik span-6 start-7" data-zeigen="maske" role="img" aria-label="Porträts von Vereinsmitgliedern in dunkelblauen Trikots vor gelbem Hintergrund, dazwischen das Vereinswappen">
+          <img src="assets/img/players/thumb/IMG_6937.webp" alt="" width="300" height="400" loading="lazy" decoding="async" data-source="client" data-subject="Porträt eines Vereinsmitglieds">
+          <img src="assets/img/players/thumb/IMG_6990.webp" alt="" width="300" height="400" loading="lazy" decoding="async" data-source="client" data-subject="Porträt eines Vereinsmitglieds">
+          <img src="assets/img/players/thumb/IMG_6943.webp" alt="" width="300" height="400" loading="lazy" decoding="async" data-source="client" data-subject="Porträt eines Vereinsmitglieds">
+          <img src="assets/img/players/thumb/IMG_6993.webp" alt="" width="300" height="400" loading="lazy" decoding="async" data-source="client" data-subject="Porträt eines Vereinsmitglieds">
+          <span class="mosaik__feld mosaik__feld--gold"><img src="assets/img/club/logo-192.png" alt="" width="192" height="192" loading="lazy"></span>
+          <img src="assets/img/players/thumb/IMG_6946.webp" alt="" width="300" height="400" loading="lazy" decoding="async" data-source="client" data-subject="Porträt eines Vereinsmitglieds">
+          <img src="assets/img/players/thumb/IMG_6996.webp" alt="" width="300" height="400" loading="lazy" decoding="async" data-source="client" data-subject="Porträt eines Vereinsmitglieds">
+          <img src="assets/img/players/thumb/IMG_6954.webp" alt="" width="300" height="400" loading="lazy" decoding="async" data-source="client" data-subject="Porträt eines Vereinsmitglieds">
+          <img src="assets/img/players/thumb/IMG_7003.webp" alt="" width="300" height="400" loading="lazy" decoding="async" data-source="client" data-subject="Porträt eines Vereinsmitglieds">
+          <img src="assets/img/players/thumb/IMG_6955.webp" alt="" width="300" height="400" loading="lazy" decoding="async" data-source="client" data-subject="Porträt eines Vereinsmitglieds">
+          <img src="assets/img/players/thumb/IMG_7008.webp" alt="" width="300" height="400" loading="lazy" decoding="async" data-source="client" data-subject="Porträt eines Vereinsmitglieds">
+          <img src="assets/img/players/thumb/IMG_6962.webp" alt="" width="300" height="400" loading="lazy" decoding="async" data-source="client" data-subject="Porträt eines Vereinsmitglieds">
+          <span class="mosaik__feld">IVI</span>
+          <img src="assets/img/players/thumb/IMG_7014.webp" alt="" width="300" height="400" loading="lazy" decoding="async" data-source="client" data-subject="Porträt eines Vereinsmitglieds">
+          <img src="assets/img/players/thumb/IMG_7018.webp" alt="" width="300" height="400" loading="lazy" decoding="async" data-source="client" data-subject="Porträt eines Vereinsmitglieds">
+          <img src="assets/img/players/thumb/IMG_6983.webp" alt="" width="300" height="400" loading="lazy" decoding="async" data-source="client" data-subject="Porträt eines Vereinsmitglieds">
+          <img src="assets/img/players/thumb/IMG_7022.webp" alt="" width="300" height="400" loading="lazy" decoding="async" data-source="client" data-subject="Porträt eines Vereinsmitglieds">
+          <img src="assets/img/players/thumb/IMG_7059.webp" alt="" width="300" height="400" loading="lazy" decoding="async" data-source="client" data-subject="Porträt eines Vereinsmitglieds">
+          <img src="assets/img/players/thumb/IMG_7064.webp" alt="" width="300" height="400" loading="lazy" decoding="async" data-source="client" data-subject="Porträt eines Vereinsmitglieds">
+          <span class="mosaik__feld">2022</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- GEMEINSCHAFT: das goldene Band, word-highlight -->
+  <section class="section statement schicht haelt ground-inverse" id="gemeinschaft" data-moment="word-highlight" aria-label="Gemeinschaft">
+    <div class="wrap">
+      <p class="t-label">Was uns wichtig ist</p>
+      <p class="mo-wh__text">Bei den Inn’Volleys zu sein heißt für uns nicht einfach nur, ein Mitglied unter vielen zu sein. Das <strong>Gemeinschaftsgefühl</strong> steht bei uns an erster Stelle.</p>
+      <p class="ziel">Unser Ziel: die Verbreitung von Spaß am Spiel und die Förderung des Volleyballsports selbst. Das Wichtigste ist für uns die soziale Komponente, auch mit Aktivitäten außerhalb des Volleyballsports.</p>
+      <div class="platz platz--rechts"><div class="figur figur--zuspiel" data-figur="zuspiel" data-spieler="3" aria-hidden="true"><i class="ball-spot" data-ball="punkt" data-flug="hoch"></i></div></div>
+    </div>
+  </section>
+
+  <!-- TEAMS
+       TODO (Inhalt fehlt auf der Website des Vereins): Trainingszeiten und Hallen. Sobald bekannt, hier als Liste ergänzen. -->
+  <section class="section schicht g2" id="teams" aria-labelledby="teams-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head--split">
+          <div><h2 id="teams-h">Zwei Teams in der Halle</h2></div>
+          <a class="link" href="#kader">Spiele, Tabelle und Kader ansehen<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        </div>
+        <!-- das Spielfeld von der Seite: Boden, Netz, und die Angreiferin bzw. der Angreifer am Netz -->
+        <div class="spielfeld fill" aria-hidden="true">
+          <!-- eigene Seite links: Libera hinten in Bereitschaft, Zuspieler nach dem Pass; Gegner (rot) rechts auf der anderen Netzseite: Doppelblock springt mit dem Angriff, Abwehr wartet -->
+          <div class="figur figur--annahme figur--libera nur-breit" data-figur="annahme" data-spieler="10" data-phase="0.5" aria-hidden="true"></div>
+          <div class="figur figur--zuspiel figur--setzer nur-breit" data-figur="zuspiel" data-spieler="11" data-phase="0.9" aria-hidden="true"></div>
+          <div class="figur figur--angriff" data-figur="angriff" data-spieler="9" aria-hidden="true"><i class="ball-spot" data-ball="netz" data-flug="schmetter"></i></div>
+          <span class="netz"><svg viewBox="0 0 130 300" aria-hidden="true" focusable="false"><use href="#netz-grafik"/></svg></span>
+          <div class="figur figur--abwehr figur--gespiegelt figur--gabwehr nur-breit" data-figur="abwehr" data-spieler="g3" data-phase="0.35" aria-hidden="true"></div>
+          <div class="figur figur--block figur--gespiegelt figur--gb2 nur-breit" data-figur="block" data-spieler="g2" data-folgt="angriff" data-sprung="1.7" aria-hidden="true"></div>
+          <div class="figur figur--block figur--gespiegelt figur--gb1" data-figur="block" data-spieler="g1" data-folgt="angriff" data-sprung="1.7" aria-hidden="true"></div>
+          <span class="spielfeld__boden"></span>
+        </div>
+      </div>
+      <div class="grid teams">
+        <article class="tile span-6">
+          <div class="tile__media" data-zeigen="maske"><img src="assets/img/team/web/IMG_7047-1600.webp" srcset="assets/img/team/web/IMG_7047-960.webp 960w, assets/img/team/web/IMG_7047-1600.webp 1600w" sizes="(min-width: 1024px) 640px, 100vw" alt="Neun Spieler in dunkelblauen Trikots, vier kniend und fünf stehend, vor der gelben Hallenwand" width="1600" height="1280" loading="lazy" data-source="client" data-subject="Teamfoto Herren"></div>
+          <div class="tile__head"><h3>Inn’Volleys Herren</h3><span class="tile__price">Landesliga Serie B, Ost</span></div>
+        </article>
+        <article class="tile span-6">
+          <div class="tile__media" data-zeigen="maske"><img src="assets/img/team/web/IMG_7031-1600.webp" srcset="assets/img/team/web/IMG_7031-960.webp 960w, assets/img/team/web/IMG_7031-1600.webp 1600w" sizes="(min-width: 1024px) 640px, 100vw" alt="Sechzehn Spielerinnen und Spieler in zwei Reihen, die vordere Reihe kniend, vor der gelben Hallenwand" width="1600" height="1280" loading="lazy" data-source="client" data-subject="Teamfoto Mixed"></div>
+          <div class="tile__head"><h3>Inn’Volleys Mixed</h3><span class="tile__price">Mixed, Grunddurchgang West</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- KADER: wird von js/kader.js aus data/players.json gerendert (README, Abschnitt „Kader pflegen“) -->
+  <section class="section schicht" id="kader" aria-labelledby="kader-h">
+    <div class="wrap">
+      <div class="section-head kopf-mit-figur">
+        <div>
+          <h2 id="kader-h">Teams, Spiele und Kader</h2>
+          <div class="teamwahl" role="group" aria-label="Team wählen">
+            <button class="teamwahl__knopf" type="button" aria-pressed="true" data-team="herren">Herren</button>
+            <button class="teamwahl__knopf" type="button" aria-pressed="false" data-team="mixed">Mixed</button>
+          </div>
+        </div>
+        <div class="blockszene" aria-hidden="true"><div class="figur figur--block figur--gespiegelt" data-figur="block" data-spieler="20" aria-hidden="true"><i class="ball-spot" data-ball="block"></i></div><span class="netz netz--block"><svg viewBox="0 0 130 300" aria-hidden="true" focusable="false"><use href="#netz-grafik"/></svg></span></div>
+      </div>
+      <div id="team-feld" aria-live="polite">
+        <!-- Liga, Tabellenplatz, nächste Spiele und Ergebnisse: js/kader.js füllt das aus data/spiele.json (scripts/tvv-update.mjs) -->
+        <div class="teaminfo" data-teaminfo></div>
+        <p class="kader__kopf"><span data-team-anzahl>16</span> Spieler:innen im Kader <span data-team-name>Herren</span></p>
+        <ul class="kader" data-kader></ul>
+      </div>
+      <noscript><p>Der Kader wird mit JavaScript geladen. Namen und Positionen stehen in der Datei data/players.json.</p></noscript>
+    </div>
+  </section>
+
+  <!-- GESCHICHTE: picture-develops; im Grund zeichnen sich die Linien des Spielfelds -->
+  <section class="section schicht szene" id="geschichte" aria-labelledby="geschichte-h">
+    <div class="wrap grid grid--top">
+          <div class="feld" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="span-5 geschichte__text">
+        <h2 id="geschichte-h" data-treffer="worte">Vom USI-Kurs zum eigenen Verein</h2>
+        <p class="t-lead">Offiziell gegründet wurden wir im November 2022. Von der Idee bis zur Entstehung hat es aber etwas länger gedauert.</p>
+        <p>Die eigentliche Geschichte beginnt mit einem besonders motivierten USI-Kurs-Trainer. Durch konstante und lange Nachbesprechungen im Weekender formte er eine schlag- und trinkstarke Volleyballtruppe, die auch neben dem Kurs gemeinsam Turniere in der näheren und weiteren Umgebung unsicher machte.</p>
+        <p>Im Laufe der Jahre veränderte sich die Zusammensetzung immer wieder. Konstant geblieben sind der Spaß am Spiel, die fröhliche Gemeinschaft und das Bier danach (oder davor).</p>
+        <p>Irgendwann war uns die eine Spielzeit pro Woche zu wenig. Auf dem Hinweg zu einem Turnier wurde die Idee „eigener Verein“ geboren, und aus dem anfänglichen Hirngespinst wurden die Inn’Volleys Innsbruck.</p>
+        <div class="platz"><div class="figur figur--abwehr" data-figur="abwehr" data-spieler="12" aria-hidden="true"><i class="ball-spot" data-ball="feld"></i></div></div>
+      </div>
+      <div class="span-6 start-7 geschichte__bild">
+        <figure class="develop" data-moment="picture-develops"><img src="assets/img/team/web/IMG_7034-1600.webp" srcset="assets/img/team/web/IMG_7034-960.webp 960w, assets/img/team/web/IMG_7034-1600.webp 1600w" sizes="(min-width: 1024px) 640px, 100vw" alt="Die ganze Mannschaft der Inn’Volleys jubelt mit erhobenen Armen in der Turnhalle" width="1600" height="1280" loading="lazy" data-source="client" data-subject="Mannschaftsfoto der Inn’Volleys"></figure>
+        <figure class="spielfoto" data-zeigen="maske"><img src="assets/img/team/web/spiel-1024.webp" alt="Ein Spieler der Inn’Volleys springt am Netz zum Angriff, die Gegner stehen zum Block bereit" width="1024" height="768" loading="lazy" decoding="async" data-source="client" data-subject="Spielszene in der Halle"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNER: genau diese fünf (Stand der Website des Vereins). Neuer Partner: einen <a class="partner"> kopieren,
+       Logo in heller Variante nach assets/img/partner/ legen (README). -->
+  <section class="section schicht" id="partner" aria-labelledby="partner-h">
+    <div class="wrap">
+      <div class="section-head kopf-mit-figur">
+        <div><h2 id="partner-h">Unsere Partner</h2>
+        <p>Fünf Partner unterstützen die Inn’Volleys.</p></div>
+        <div class="figur figur--zuspiel" data-figur="zuspiel" data-spieler="18" aria-hidden="true"><i class="ball-spot" data-ball="partner" data-flug="hoch"></i></div>
+      </div>
+      <div class="frame partner-wand">
+        <a class="partner" href="https://norz.gold/" target="_blank" rel="noopener" aria-label="Goldschmied NORZ (öffnet die Website des Partners)"><img src="assets/img/partner/norz.png" srcset="assets/img/partner/norz-260.png 260w, assets/img/partner/norz.png 520w" sizes="(max-width: 639px) 116px, 200px" alt="Goldschmied NORZ" width="520" height="186" loading="lazy" decoding="async"></a>
+        <a class="partner" href="https://www.askoe-tirol.at/de" target="_blank" rel="noopener" aria-label="ASKÖ Tirol (öffnet die Website des Partners)"><img src="assets/img/partner/askoe.png" srcset="assets/img/partner/askoe-260.png 260w, assets/img/partner/askoe.png 520w" sizes="(max-width: 639px) 116px, 200px" alt="ASKÖ Tirol" width="520" height="147" loading="lazy" decoding="async"></a>
+        <a class="partner" href="https://www.generali.at/" target="_blank" rel="noopener" aria-label="Generali (öffnet die Website des Partners)"><img src="assets/img/partner/generali.png" srcset="assets/img/partner/generali-260.png 260w, assets/img/partner/generali.png 520w" sizes="(max-width: 639px) 116px, 200px" alt="Generali" width="370" height="300" loading="lazy" decoding="async"></a>
+        <a class="partner" href="https://www.ikb.at/" target="_blank" rel="noopener" aria-label="IKB (öffnet die Website des Partners)"><img src="assets/img/partner/ikb.png" srcset="assets/img/partner/ikb-260.png 260w, assets/img/partner/ikb.png 520w" sizes="(max-width: 639px) 116px, 200px" alt="IKB" width="520" height="205" loading="lazy" decoding="async"></a>
+        <a class="partner" href="http://www.instagram.com/mydreams_ibk/" target="_blank" rel="noopener" aria-label="MyDreams (öffnet die Website des Partners)"><img src="assets/img/partner/mydreams.png" srcset="assets/img/partner/mydreams-260.png 260w, assets/img/partner/mydreams.png 520w" sizes="(max-width: 639px) 116px, 200px" alt="MyDreams" width="353" height="105" loading="lazy" decoding="async"></a>
+        <a class="partner partner--frei" href="mailto:innvolleys.ibk@gmail.com?subject=Partnerschaft"><span class="partner__wort">Partner werden</span><span class="partner__zeile">Schreib uns eine E-Mail<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM: Zwei-Klick-Lösung. Bis zum Klick wird nichts von Instagram oder einem Feed-Dienst geladen.
+       ============================================================================================================
+       HIER DEN FEED EINFÜGEN: Das Snippet des Feed-Dienstes (z. B. Behold.so oder LightWidget) in das <template>
+       unten kopieren, zwischen die beiden Kommentarzeilen. Solange das <template> leer ist, öffnet der Knopf
+       einfach das Instagram-Profil. Schritt für Schritt: README, Abschnitt „Instagram-Feed einrichten“.
+       ============================================================================================================ -->
+  <section class="section schicht" id="instagram" aria-labelledby="instagram-h">
+    <div class="wrap">
+      <div class="section-head--split">
+        <div><h2 id="instagram-h">Inn’Volleys auf Instagram</h2><p class="t-lead">Spieltage, Turniere und das Bier danach: @innvolleys_innsbruck</p></div>
+        <a class="btn btn--secondary" href="https://www.instagram.com/innvolleys_innsbruck/" target="_blank" rel="noopener">Folge uns auf Instagram</a>
+      </div>
+      <div class="insta" data-insta>
+        <div class="insta__vorschau">
+          <div class="insta__frage">
+            <div><h3>Beiträge von Instagram</h3>
+            <p data-insta-hinweis>Die neuesten Beiträge findest du auf unserem Instagram-Profil.</p></div>
+            <a class="btn btn--primary" data-insta-laden href="https://www.instagram.com/innvolleys_innsbruck/" target="_blank" rel="noopener">Profil auf Instagram öffnen</a>
+          </div>
+          <div class="insta__foto"><img src="assets/img/team/web/IMG_7027-1600.webp" srcset="assets/img/team/web/IMG_7027-960.webp 960w, assets/img/team/web/IMG_7027-1600.webp 1600w" sizes="(min-width: 1024px) 420px, 100vw" alt="Sechzehn Spielerinnen und Spieler der Inn’Volleys in zwei Reihen in der Turnhalle" width="1600" height="1280" loading="lazy" data-source="client" data-subject="Mannschaftsfoto"></div>
+          <div class="insta__foto"><img src="assets/img/team/web/IMG_7043-1600.webp" srcset="assets/img/team/web/IMG_7043-960.webp 960w, assets/img/team/web/IMG_7043-1600.webp 1600w" sizes="(min-width: 1024px) 420px, 100vw" alt="Neun Spieler der Inn’Volleys jubeln mit geballten Fäusten" width="1600" height="1280" loading="lazy" data-source="client" data-subject="Teamfoto, jubelnd"></div>
+          <div class="insta__foto"><img src="assets/img/team/web/IMG_7039-1600.webp" srcset="assets/img/team/web/IMG_7039-960.webp 960w, assets/img/team/web/IMG_7039-1600.webp 1600w" sizes="(min-width: 1024px) 420px, 100vw" alt="Neun Spieler der Inn’Volleys, vier kniend und fünf stehend, in der Turnhalle" width="1600" height="1280" loading="lazy" data-source="client" data-subject="Teamfoto"></div>
+        </div>
+        <div class="insta__feed" data-insta-feed hidden></div>
+        <template data-insta-snippet>
+          <!-- FEED-SNIPPET ANFANG -->
+
+          <!-- FEED-SNIPPET ENDE -->
+        </template>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark schicht" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Probetraining bei den Inn’Volleys</h2>
+        <p>Am meisten freuen wir uns, dir alles persönlich bei einem Probetraining zu erzählen. Schreib uns, wir melden uns mit Termin und Halle.</p>
+      </div>
+      <a class="btn btn--primary btn--xl" href="mailto:innvolleys.ibk@gmail.com?subject=Probetraining"><i class="ball-spot" data-ball="ziel" data-flug="schmetter" aria-hidden="true"></i>Probetraining anfragen<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <div class="blockreihe" aria-hidden="true"><!-- von links: Nr. 1, Nr. 10, Nr. 9 -->
+        <img src="assets/img/cutout/IMG_6955-1000.webp" alt="" width="559" height="1000" loading="lazy" decoding="async">
+        <img src="assets/img/cutout/IMG_7008-1000.webp" alt="" width="499" height="1000" loading="lazy" decoding="async">
+        <img src="assets/img/cutout/IMG_7018-1000.webp" alt="" width="463" height="1000" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><img class="nav__wappen" src="assets/img/club/logo-96.png" alt="" width="96" height="96" loading="lazy">Inn’Volleys Innsbruck</a>
+          <p class="footer__lede">Volleyball in der Halle, im Sand und am Rasen.</p>
+        </div>
+        <div class="span-2 start-7 footer__col"><h3>Verein</h3><ul><li><a href="#verein">Über uns</a></li><li><a href="#geschichte">Geschichte</a></li><li><a href="#partner">Partner</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Teams</h3><ul><li><a href="#teams">Herren und Mixed</a></li><li><a href="#kader">Kader</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Kontakt</h3><ul><li><a href="mailto:innvolleys.ibk@gmail.com">innvolleys.ibk@gmail.com</a></li><li><a href="#instagram">Instagram @innvolleys_innsbruck</a></li></ul></div>
+      </div>
+      <!-- TODO (rechtlich): Impressum und Datenschutzerklärung fehlen; Angaben (ZVR-Zahl, Vereinssitz, Vorstand) vom Verein nötig. -->
+      <div class="footer__legal">
+        <span>&copy; 2026 Inn’Volleys Innsbruck</span>
+        <span>Namen und Logos der Partner sind Marken ihrer Inhaber.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script src="js/kader.js?v=ea1b83e" defer></script>
+<script src="js/site.js?v=ea1b83e" defer></script>
+<script src="js/figuren.js?v=ea1b83e" defer></script>
+<script src="js/spiel.js?v=ea1b83e" defer></script>
+</body>
+</html>
