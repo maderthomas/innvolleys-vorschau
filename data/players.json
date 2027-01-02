@@ -1,0 +1,264 @@
+{
+  "_hinweis": "Kader der Inn'Volleys (Namen und Positionen wie auf innvolleys.com). 'teams': in welchen Teams jemand spielt (\"herren\", \"mixed\"). 'photo': Dateiname aus assets/img/players/web/ ohne Endung oder null (Platzhalter-Karte). 'number': Trikotnummer oder null. Anleitung: README.md, Abschnitt 'Kader pflegen'.",
+  "players": [
+    {
+      "name": "Vinzenz",
+      "position": "Außenangriff",
+      "number": 1,
+      "photo": "IMG_6955",
+      "teams": [
+        "herren",
+        "mixed"
+      ]
+    },
+    {
+      "name": "Matthias E.",
+      "position": "Mittelblock / Diagonal",
+      "number": null,
+      "photo": null,
+      "teams": [
+        "herren",
+        "mixed"
+      ]
+    },
+    {
+      "name": "Patrick",
+      "position": "Außenangriff / Zuspiel",
+      "number": 3,
+      "photo": "IMG_6954",
+      "teams": [
+        "herren",
+        "mixed"
+      ]
+    },
+    {
+      "name": "David",
+      "position": "Mittelblock",
+      "number": null,
+      "photo": null,
+      "teams": [
+        "herren",
+        "mixed"
+      ]
+    },
+    {
+      "name": "Stefan K.",
+      "position": "Libero / Mittelblock",
+      "number": null,
+      "photo": null,
+      "teams": [
+        "herren",
+        "mixed"
+      ]
+    },
+    {
+      "name": "Isabel",
+      "position": "Zuspiel",
+      "number": null,
+      "photo": null,
+      "teams": [
+        "mixed"
+      ]
+    },
+    {
+      "name": "Sophia",
+      "position": "Außenangriff / Diagonal",
+      "number": 7,
+      "photo": "IMG_7022",
+      "teams": [
+        "mixed"
+      ]
+    },
+    {
+      "name": "Barbara",
+      "position": "Außenangriff / Diagonal",
+      "number": 8,
+      "photo": "IMG_6990",
+      "teams": [
+        "mixed"
+      ]
+    },
+    {
+      "name": "Tobias",
+      "position": "Diagonal",
+      "number": 9,
+      "photo": "IMG_7018",
+      "teams": [
+        "herren",
+        "mixed"
+      ]
+    },
+    {
+      "name": "Lisa",
+      "position": "Außenangriff / Diagonal",
+      "number": 10,
+      "photo": "IMG_7008",
+      "teams": [
+        "mixed"
+      ]
+    },
+    {
+      "name": "Philipp",
+      "position": "Diagonal / Zuspiel",
+      "number": 11,
+      "photo": "IMG_6937",
+      "teams": [
+        "herren",
+        "mixed"
+      ]
+    },
+    {
+      "name": "Alice",
+      "position": "Außenangriff / Libera",
+      "number": 12,
+      "photo": "IMG_7003",
+      "teams": [
+        "mixed"
+      ]
+    },
+    {
+      "name": "Martina",
+      "position": "Zuspiel / Außen / Diagonal",
+      "number": null,
+      "photo": null,
+      "teams": [
+        "mixed"
+      ]
+    },
+    {
+      "name": "Niko",
+      "position": "Mittelblock / Außenangriff",
+      "number": null,
+      "photo": null,
+      "teams": [
+        "herren",
+        "mixed"
+      ]
+    },
+    {
+      "name": "Katja",
+      "position": "Außenangriff / Diagonal",
+      "number": 15,
+      "photo": "IMG_7014",
+      "teams": [
+        "mixed"
+      ]
+    },
+    {
+      "name": "Stefan F.",
+      "position": "Mittelblock",
+      "number": 16,
+      "photo": "IMG_7059",
+      "teams": [
+        "herren",
+        "mixed"
+      ]
+    },
+    {
+      "name": "Per",
+      "position": "Zuspiel / Außenangriff",
+      "number": 17,
+      "photo": "Per",
+      "teams": [
+        "herren",
+        "mixed"
+      ]
+    },
+    {
+      "name": "Laura",
+      "position": "Mittelblock",
+      "number": 18,
+      "photo": "IMG_6993",
+      "teams": [
+        "mixed"
+      ]
+    },
+    {
+      "name": "Stefan P.",
+      "position": "Mittelblock",
+      "number": 14,
+      "photo": "IMG_6943",
+      "teams": [
+        "herren",
+        "mixed"
+      ]
+    },
+    {
+      "name": "Matthias M.",
+      "position": "Außenangriff / Mittelblock",
+      "number": 20,
+      "photo": "IMG_6946",
+      "teams": [
+        "herren",
+        "mixed"
+      ]
+    },
+    {
+      "name": "Lukas",
+      "position": "Mittelblock / Diagonal",
+      "number": 4,
+      "photo": "IMG_7064",
+      "teams": [
+        "herren",
+        "mixed"
+      ]
+    },
+    {
+      "name": "Ulrike",
+      "position": "Außenangriff / Diagonal",
+      "number": null,
+      "photo": null,
+      "teams": [
+        "mixed"
+      ]
+    },
+    {
+      "name": "Thomas",
+      "position": "Außenangriff",
+      "number": null,
+      "photo": null,
+      "teams": [
+        "herren",
+        "mixed"
+      ]
+    },
+    {
+      "name": "Moritz",
+      "position": "Zuspiel / Diagonal",
+      "number": 19,
+      "photo": "IMG_6962",
+      "teams": [
+        "herren",
+        "mixed"
+      ]
+    },
+    {
+      "name": "Sandra",
+      "position": "Mittelblock",
+      "number": null,
+      "photo": null,
+      "teams": [
+        "mixed"
+      ]
+    },
+    {
+      "name": "Raffael",
+      "position": "Libero / Außenangriff",
+      "number": null,
+      "photo": null,
+      "teams": [
+        "herren",
+        "mixed"
+      ]
+    },
+    {
+      "name": "Neele",
+      "position": "Außenangriff",
+      "number": 13,
+      "photo": "IMG_6996",
+      "teams": [
+        "mixed"
+      ]
+    }
+  ]
+}

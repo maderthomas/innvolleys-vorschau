@@ -1,0 +1,3 @@
+# VOR DEM START ENTFERNEN oder auf 'Allow: /' stellen (siehe README, Abschnitt 'Vor dem Start').
+User-agent: *
+Disallow: /
